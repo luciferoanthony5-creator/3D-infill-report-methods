@@ -10,7 +10,7 @@ Five PLA beams (20%, 40%, 60%, 80%, 100% infill) were loaded at midspan in three
 | 80% | 2.604 | (2.372, 2.835) | 0.994 |
 | 100% | 2.919 | (2.578, 3.259) | 0.990 |
 
-The comparison with theory and the statistical tests are being redone and will start from `outputs/intermediate/modulus.csv`.
+Each fit's regression ANOVA (Table 7) rejects E = 0 for every beam (P < 10⁻⁵). The comparison with theory and the remaining statistical tests are being redone and will start from `outputs/intermediate/modulus.csv`.
 
 ## The pipeline
 
@@ -26,7 +26,7 @@ automatic windows
 strain at each load (Table 4)          k = 816.2 µε/V from the circuit (01)
   │  04  σ = 3PL / 2bh²  →  least-squares fit σ = E ε through the origin
   ▼
-E per beam (Table 6)
+E per beam (Table 6), regression ANOVA (Table 7)
 ```
 
 ## Quick start (VS Code)
@@ -56,7 +56,7 @@ Each code cell is one processing step, and the text cell before it explains what
 | `01_circuit_calibration` | amplifier gain, calibration k = 816.2 µε/V, RC filter, output range, schematics | Table 2, Figure 4 |
 | `02_raw_signal_to_automatic_windows` | raw voltage → 10 Hz bins → load edges → steady mask → automatic windows; reproduces the test-day first pass | whole-run plots |
 | `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | Figure 5, Table 4 |
-| `04_stress_strain_modulus` | bending stress, fit σ = Eε, E per beam with SE, 95% CI, R² | Tables 1, 3, 5, 6, Figures 6, 7 |
+| `04_stress_strain_modulus` | bending stress, fit σ = Eε, E per beam with SE, 95% CI, R²; regression ANOVA | Tables 1, 3, 5–7, Figures 6, 7 |
 
 ## Folder layout
 
@@ -86,3 +86,4 @@ outputs/
 | Table 4: strain at each load | `outputs/tables/table04_strain.csv` | 03 |
 | Table 5: bending stress | `outputs/tables/table05_stress.csv` | 04 |
 | Table 6: E per beam | `outputs/tables/table06_per_beam_regression.csv` | 04 |
+| Table 7: regression ANOVA per beam | `outputs/tables/table07_per_beam_anova.csv` | 04 |

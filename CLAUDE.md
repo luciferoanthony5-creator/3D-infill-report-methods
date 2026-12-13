@@ -13,7 +13,7 @@ ME303 (mechanical engineering lab) final project: effective flexural/Young's (th
 - `outputs/`: everything generated (report tables/figures, window plots, intermediate files). Regenerate by running the notebooks; committed so GitHub shows them.
 
 ## Current scope
-The pipeline ends at E per beam (`outputs/intermediate/modulus.csv`, Table 6: E, SE, 95% CI, S, R²; no hypothesis tests). The theory comparison and all statistical tests (ANOVA etc.) were removed on purpose and are to be rebuilt on top of `modulus.csv`. Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
+The pipeline ends at E per beam (`outputs/intermediate/modulus.csv`, Table 6: E, SE, 95% CI, S, R²; Table 7: per-beam regression ANOVA, through-origin sums of squares). The theory comparison and the other statistical tests were removed on purpose and are to be rebuilt on top of `modulus.csv`. Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
 
 ## Run
 ```
