@@ -79,7 +79,7 @@ outputs/
 | Figure 4: circuit schematic | `outputs/figures/circuit/ME303_strain_gauge_schematic_labeled_120ohm.png` | 01 |
 | Figure 5: example load window | `outputs/figures/fig05_example_load_window_60pct.png` | 03 |
 | Figure 6: stress vs strain, all beams | `outputs/figures/fig06_stress_strain_all.png` | 04 |
-| Figure 7: stress vs strain per beam | `outputs/figures/fig07_stress_strain_per_beam.png` | 04 |
+| Figure 7: stress vs strain per beam (one image each) | `outputs/figures/fig07_stress_strain_20pct.png` … `fig07_stress_strain_100pct.png` | 04 |
 | Table 1: applied loads | `outputs/tables/table01_applied_loads.csv` | 04 |
 | Table 2: circuit components | `outputs/tables/table02_circuit_components.csv` | 01 |
 | Table 3: beam data | `outputs/tables/table03_beam_data.csv` | 04 |
