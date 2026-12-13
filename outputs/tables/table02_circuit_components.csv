@@ -1,0 +1,7 @@
+﻿Stage,Component,Value
+Sensor,BX120-5AA foil strain gauge,"120 Ω, GF = 2.00"
+Bridge,Quarter Wheatstone bridge,"120 Ω precision completion resistor, trim pot, 5 V (4.95 V measured)"
+Amplifier,AD620,"R_G = 100 Ω, G ≈ 495"
+Filter,RC low-pass,"10 kΩ, 10 µF, f_c ≈ 1.6 Hz"
+DAQ,"NI cDAQ-9170 + NI 9218, FlexLogger",100 Hz sampling
+Calibration,k = 4/(GF·Vₑₓ·G),816.2 µε/V

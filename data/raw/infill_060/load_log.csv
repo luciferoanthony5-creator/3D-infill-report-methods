@@ -1,0 +1,20 @@
+seq,event,pc_time,mass_g,weights,note
+1,beam,12:12:34.5,,,"60% beam connected, power off; run started 12:12:28 (AI0 ~0 V)"
+2,power_on,12:12:57.1,,,user msg 12:12
+3,trim,12:16:53.2,,,"TP 2.2 mV per user (msg 12:16, says 12:15), ~3 min after power-on"
+4,ready,12:18:13.8,,,"zero 1.261 V, rate +5 ue/min over 60 s"
+5,on,12:18:29.8,201.73,,user msg 12:18
+6,off,12:19:11.2,201.73,,user msg 12:19
+7,on,12:20:07.2,251.83,,user msg 12:20
+8,off,12:20:54.1,251.83,,user msg 12:20
+9,on,12:21:11.1,302.18,,user msg 12:21
+10,off,12:21:58.9,302.18,,user msg 12:21
+11,on,12:23:19.3,352.54,,user msg 12:23
+12,off,12:23:59.6,352.54,,user msg 12:23
+13,on,12:24:43.2,402.82,,user msg 12:24
+14,off,12:25:24.7,402.82,,user msg 12:25
+15,on,12:25:43.8,453.21,,user msg 12:25
+16,off,12:26:38.5,453.21,,user msg 12:26
+17,on,12:27:43.9,876.4,,"user msg 12:27: hung at 12:27:04, test whether data changes more (ceiling test)"
+18,stop,12:29:00.0,,,"run stopped by Claude ~12:28:45; user: keep going, accept high uncertainty; 80% next"
+19,off,12:27:58.6,876.4,,inferred from data (off not typed); ceiling test load

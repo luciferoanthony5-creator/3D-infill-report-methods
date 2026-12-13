@@ -1,0 +1,5 @@
+﻿window,drop,keep,trim,total
+load,3,9,21,33
+post-zero,3,25,5,33
+pre-zero,1,22,4,27
+total,7,56,30,93

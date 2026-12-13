@@ -1,0 +1,24 @@
+seq,event,pc_time,mass_g,weights,note
+1,power_on,12:31:28.7,,,user msg 12:31 'power on 80%'; power on before run start
+2,note,12:31:55.1,,,user 12:31: cycling power off/on so power-on is inside the run
+3,power_on,12:32:11.8,,,user msg 12:32 (after off/on cycle)
+4,trim,12:36:55.1,,,user 12:36/37 starting trim
+5,trim,12:37:16.4,,,TP 2.2 mV per user (12:37)
+6,zero,12:37:22.6,,,AI0 1.266 V at TP 2.2 mV (trim settled 12:37:05). Pot frozen.
+7,ready,12:39:39.9,,,implicit (user loaded at 12:39)
+8,on,12:39:39.9,201.73,,user msg 12:39
+9,off,12:40:24.4,201.73,,user msg 12:40
+10,on,12:41:26.2,251.83,,user msg 12:41
+11,off,12:42:26.9,251.83,,user msg 12:42
+12,on,12:43:11.7,302.18,,user msg 12:43
+13,off,12:43:55.4,302.18,,user msg 12:43
+14,on,12:44:31.5,352.54,,user msg 12:44
+15,off,12:45:13.8,352.54,,user msg 12:45
+16,on,12:45:33.0,402.82,,user msg 12:45
+17,off,12:46:19.4,402.82,,user msg 12:46; on-edge ~12:45:32 only ~20 s after previous off; reading ~30% low
+18,redo,12:48:02.3,402.82,,user msg 12:47
+19,on,12:48:02.3,402.82,,"redo, user msg 12:47"
+20,off,12:48:46.5,402.82,,"redo off, user msg 12:48"
+21,on,12:50:05.9,453.21,,user msg 12:50
+22,off,12:50:50.7,453.21,,user msg 12:50
+23,stop,12:53:23.0,,,run stopped by Claude ~12:53:30; power off next; 100% beam next

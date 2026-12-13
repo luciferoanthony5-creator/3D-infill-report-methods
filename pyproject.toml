@@ -1,0 +1,12 @@
+[project]
+name = "me303"
+version = "1.0.0"
+description = "ME303 Final Project: flexural modulus of 3D-printed PLA beams vs infill (analysis code)"
+requires-python = ">=3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,25 @@
+seq,event,pc_time,mass_g,weights,note
+1,beam,13:52:31.9,,,20% beam redo; run started with power off?
+2,power_on,13:52:48.2,,,user msg 13:52
+3,trim,13:58:10.7,,,user 13:57 starting trim
+4,trim,13:58:50.4,,,TP +2.2 mV per user (13:58)
+5,zero,13:58:59.3,,,AI0 1.256 V at TP +2.2 mV (trim ~13:58:30). Pot frozen.
+6,ready,14:00:29.0,,,implicit 14:00
+7,on,14:00:29.1,201.73,,user msg 14:00
+8,off,14:01:31.9,201.73,,user msg 14:01
+9,on,14:02:58.5,251.83,,user msg 14:02
+10,off,14:03:38.0,251.83,,user msg 14:03
+11,on,14:05:22.5,302.18,,user msg 14:05
+12,off,14:06:06.7,302.18,,user msg 14:06; level fell 1.511->1.488 during hold (load shifted/supported?)
+13,redo,14:07:22.8,302.18,,user msg 14:07
+14,on,14:07:22.9,302.18,,"redo, user msg 14:07"
+15,off,14:08:00.7,302.18,,"redo off, user msg 14:07"
+16,on,14:09:12.3,352.54,,user msg 14:09
+17,off,14:09:54.8,352.54,,user msg 14:09
+18,note,14:11:31.8,,,user 14:11: disturbance during the zero (after 352.54 off) was the team; next load at ~14:13
+19,exclude,14:10:00.0,,,from=14:10:00 to=14:10:32 team disturbance during zero (user 14:11)
+20,on,14:12:51.6,402.82,,user msg 14:12
+21,off,14:13:28.8,402.82,,user msg 14:13
+22,on,14:15:17.3,453.21,,user msg 14:15
+23,off,14:15:59.6,453.21,,user msg 14:15
+24,stop,14:18:10.2,,,run stopped by Claude ~14:17:30 (end zero ~1.5 min)

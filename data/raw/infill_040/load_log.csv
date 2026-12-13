@@ -1,0 +1,17 @@
+seq,event,pc_time,mass_g,weights,note
+1,start,11:58:10.8,,,"run 2 started 11:58:02, same mount, power on since ~11:40, pot untouched since 11:50:57 trim"
+2,ready,11:58:13.2,,,"zero ~1.27 V, still settling slowly after last load"
+3,on,11:58:52.6,201.73,,user msg 11:58
+4,off,11:59:55.1,201.73,,user msg 11:59 'off'
+5,on,12:01:11.1,251.83,,user msg 12:01
+6,off,12:01:52.8,251.83,,user msg 12:01 'off'
+7,on,12:02:21.6,302.18,,user msg 12:02
+8,off,12:03:30.4,302.18,,user msg 12:03 'off'
+9,on,12:05:12.8,352.54,,user msg 12:05
+10,off,12:06:03.0,352.54,,user msg 12:06 'off'
+11,on,12:06:22.3,402.82,,user msg 12:06
+12,off,12:07:01.9,402.82,,user msg 12:07 'Off'
+13,on,12:07:31.8,453.21,,user msg 12:07 'last mass'
+14,off,12:08:12.3,453.21,,user msg 12:08 'Off'
+15,note,12:08:42.7,,,user 12:08: no repeat; beam done. End zero to ~12:10
+16,stop,12:09:52.3,,,run stopped by Claude ~12:09:50 (end zero ~1.5 min)

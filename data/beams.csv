@@ -1,0 +1,6 @@
+beam,infill_pct,x,color,mass_g,length_mm,b_mm,h_mm
+infill_020,20,0.2,White,26.0,199.0,25.10,12.10
+infill_040,40,0.4,Red,38.4,199.0,24.96,12.10
+infill_060,60,0.6,Brown,50.0,198.5,25.00,12.02
+infill_080,80,0.8,Yellow,61.4,198.5,24.96,12.11
+infill_100,100,1.0,Blue,71.7,198.5,24.82,12.02

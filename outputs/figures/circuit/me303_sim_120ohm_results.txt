@@ -1,0 +1,39 @@
+ME303 strain gauge simulation: 120 ohm gauge
+============================================================
+Gauge current 20.83 mA, gauge power 52.1 mW (350 ohm design: 7.14 mA, 17.9 mW)
+In-amp gain G = 495; DAQ scale = 770 ue/V
+A1 saturates when the output reaches 2.595 V
+
+120 ohm: zero window TP+ - TP- = 2.22 to 2.83 mV (worst case), 2.22 to 3.37 mV (as simulated)
+350 ohm (original): zero window TP+ - TP- = 2.22 to 2.83 mV (worst case), 2.22 to 3.37 mV (as simulated)
+
+CHOSEN BALANCE: TP+ - TP- = +2.5 mV (acceptable +2.3 to +2.8 mV)
+  unloaded AD620 output = 1.237 V
+  node A = 2.5000 V, node B = 2.4975 V
+  pot position from lug 1 (Falstad 'po') = 0.5475
+
+20% beam at 1500 g, output (V):
+    zero   as sim  GF 2.20  infill^2
+   2.3mV    2.06     2.11      2.28 
+   2.5mV    2.16     2.21      2.37 
+   2.8mV    2.31     2.35      2.52 
+   3.0mV    2.41     2.45      2.59*
+  (* = saturated)
+
+DAQ strain (ue, zero subtracted) at zero = 2.5 mV:
+  mass    20%    40%    60%    80%   100%
+  0.5kg    237    192    162    139    123
+  1.0kg    474    385    323    279    245
+  1.5kg    711    577    485    418    368
+  2.0kg    948    769    646    558    490
+
+Largest output difference 120 ohm vs 350 ohm over all beams/masses: 0.00 uV
+
+Sign check: 100 kOhm shunt across R_C (simulates tension):
+  120 ohm: TP+ rises 1.50 mV, output rises 0.74 V, equivalent strain 571 ue
+  350 ohm: TP+ rises 4.37 mV, output rises 2.16 V, equivalent strain 1661 ue
+
+Lead resistance in series with the 120 ohm gauge (2-wire):
+  0.1 ohm: balance shift +1.04 mV (trimmed out), sensitivity loss 0.08%, drift 1.6 ue/degC of lead temperature
+  0.2 ohm: balance shift +2.08 mV (trimmed out), sensitivity loss 0.17%, drift 3.1 ue/degC of lead temperature
+  0.5 ohm: balance shift +5.20 mV (trimmed out), sensitivity loss 0.41%, drift 7.8 ue/degC of lead temperature
