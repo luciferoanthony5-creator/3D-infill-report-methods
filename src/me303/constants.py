@@ -50,6 +50,12 @@ POST_SKIP = 8.0      # post-zero window starts this long after the off-edge (unl
 POST_LEN = 20.0      # ... and lasts this long
 
 
+# ---------------------------------------------------------------- printed shell (notebook 05)
+# Bambu Studio, 0.4 mm nozzle: two outer walls and four top + four bottom layers of 0.2 mm.
+T_SIDE = 0.9         # mm, side-wall thickness (two walls)
+T_SKIN = 0.8         # mm, top and bottom skin thickness (4 layers × 0.2 mm)
+
+
 def beams():
     """Measured beam table: infill, colour, mass, length, width b and depth h (lab measurements)."""
     return pd.read_csv(P.BEAMS_CSV)

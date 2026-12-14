@@ -8,12 +8,14 @@ ME303 (mechanical engineering lab) final project: effective flexural/Young's (th
 ## Current Layout
 - `data/`: raw inputs. Never edit the raw files; `data/README.md` says where each came from.
 - `src/me303/`: shared code. `paths.py`, `constants.py` (every fixed number), `rawdata.py` (DAQ CSV + load log), `signal.py` (10 Hz bins, edges, steady mask), `windows.py` (automatic windows, trim sheet, window means → strain), `plots.py`, `report.py` (save tables/figures/values).
-- `notebooks/00_setup` … `04_stress_strain_modulus`: run in order; one processing step per code cell, a markdown cell before each. Each reads only what earlier ones wrote to `outputs/intermediate/`.
+- `notebooks/00_setup` … `05_theory_comparison`: run in order; one processing step per code cell, a markdown cell before each. Each reads only what earlier ones wrote to `outputs/intermediate/`.
 - `circuit/`: schemdraw schematics and the circuit simulation
 - `outputs/`: everything generated (report tables/figures, window plots, intermediate files). Regenerate by running the notebooks; committed so GitHub shows them.
 
 ## Current scope
-The pipeline ends at E per beam (`outputs/intermediate/modulus.csv`, Table 6: E, SE, 95% CI, S, R²; Table 7: per-beam regression ANOVA, through-origin sums of squares). The theory comparison and the other statistical tests were removed on purpose and are to be rebuilt on top of `modulus.csv`. Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
+- 04: E per beam from an ordinary least-squares regression σ = b₀ + Eε (not through the origin); Table 6 coefficients and fit statistics, Table 7 per-beam regression ANOVA (sums of squares about the mean). Output `outputs/intermediate/modulus.csv`.
+- 05: shell-plus-core theory E = E₁(1 − Q) + E₂Q, E₂ = E₁φ/(3 − 2φ); E₁ = measured 100% beam, shell t_side 0.9 mm, t_skin 0.8 mm, φ from mass. Results section: Table 9 (% error), Figures 8–9. Statistics section: Table 10 paired t-test, Table 11 core-efficiency factor k (H₀: k = 1), each with and without the 20% beam.
+- Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
 
 ## Run
 ```
