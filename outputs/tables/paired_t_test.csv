@@ -1,3 +1,2 @@
 ﻿Beams,n,Mean d (GPa),s_d (GPa),95% CI of mean d (GPa),t,df,P,Decision (α = 0.05)
 20–80% beams,4,0.386,0.331,"(-0.141, 0.912)",2.33,3,0.102,do not reject H₀
-40–80% beams (20% excluded),3,0.514,0.257,"(-0.125, 1.153)",3.46,2,0.074,do not reject H₀

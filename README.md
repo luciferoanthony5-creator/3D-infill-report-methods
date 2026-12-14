@@ -10,7 +10,10 @@ Five PLA beams (20%, 40%, 60%, 80%, 100% infill) were loaded at midspan in three
 | 80% | 2.823 | (1.615, 4.030) | 0.913 | 2.051 | +37.6 |
 | 100% | 2.744 | (1.114, 4.374) | 0.845 | 2.744 (sets E₁) | 0 |
 
-E is the slope of an ordinary least-squares regression σ = b₀ + Eε (regression ANOVA for each beam in notebook 04). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. A paired t-test of measured − predicted finds no significant mean difference (p = 0.10 with the 20% beam, p = 0.07 without it). The test treats E₁ as exact.
+E is the slope of an ordinary least-squares regression σ = b₀ + Eε (regression ANOVA for each beam in notebook 04). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. Two tests on the four test beams (20, 40, 60, 80%; the 100% beam sets E₁), both two-sided at α = 0.05 and both treating E₁ as exact:
+
+- **Paired t-test**, H₀: mean(E_meas − E_pred) = 0. Mean difference 0.386 GPa, t = 2.33, df = 3, p = 0.102: do not reject H₀.
+- **Core-efficiency factor k**, E_eff = E₁(1 − Q) + k·E₂,pred·Q, H₀: k = 1. Each beam gives k_i = E₂,back/E₂,pred; the least-squares k is their mean, k = 1.63 (SE 0.20), t = 3.09, df = 3, p = 0.054: do not reject H₀.
 
 ## The pipeline
 
@@ -28,7 +31,7 @@ strain at each load                    k = 816.2 µε/V from the circuit (01)
   ▼
 E per beam, regression ANOVA
   │  05  shell-plus-core theory, % error table, measured vs theory plot,
-  │      paired t-test
+  │      paired t-test, core-efficiency factor k test
   ▼
 theory comparison
 ```
@@ -61,7 +64,7 @@ Each code cell is one processing step, and the text cell before it explains what
 | `02_raw_signal_to_automatic_windows` | raw voltage → 10 Hz bins → load edges → steady mask → automatic windows; reproduces the test-day first pass | whole-run plots |
 | `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | example load window, strain table |
 | `04_stress_strain_modulus` | bending stress, regression σ = b₀ + Eε, E per beam with SE, 95% CI, R²; regression ANOVA | loads, beam data, stress, regression and ANOVA tables; stress–strain plots |
-| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | geometry, measured vs theory and t-test tables; measured vs theory plot |
+| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error (E and E₂), paired t-test, core-efficiency k test | geometry, measured vs theory, t-test and k test tables; measured vs theory plot |
 
 ## Folder layout
 
@@ -95,6 +98,7 @@ Tables and figures are named by content, not by report number, since the report'
 | stress vs strain per beam (one image each) | `outputs/figures/stress_strain_20pct.png` … `stress_strain_100pct.png` | 04 |
 | regression ANOVA per beam | `outputs/tables/per_beam_anova.csv` | 04 |
 | theory geometry, φ and Q | `outputs/tables/theory_geometry.csv` | 05 |
-| measured vs predicted, % error | `outputs/tables/measured_vs_theory.csv` | 05 |
+| measured vs predicted, % error, E₂ % error, k_i | `outputs/tables/measured_vs_theory.csv` | 05 |
 | measured E vs theory | `outputs/figures/measured_vs_theory.png` | 05 |
 | paired t-test | `outputs/tables/paired_t_test.csv` | 05 |
+| core-efficiency factor k test | `outputs/tables/k_test.csv` | 05 |

@@ -1,0 +1,2 @@
+﻿Beams,n,k,SE(k),95% CI of k,t (H₀: k = 1),df,P,Decision (α = 0.05)
+20–80% beams,4,1.626,0.203,"(0.980, 2.273)",3.09,3,0.054,do not reject H₀

@@ -14,7 +14,7 @@ ME303 (mechanical engineering lab) final project: effective flexural/Young's (th
 
 ## Current scope
 - 04: E per beam from an ordinary least-squares regression σ = b₀ + Eε (not through the origin); regression coefficients and fit statistics table, per-beam regression ANOVA table (sums of squares about the mean). Output `outputs/intermediate/modulus.csv`.
-- 05: shell-plus-core theory E = E₁(1 − Q) + E₂Q, E₂ = E₁φ/(3 − 2φ); E₁ = measured 100% beam, shell t_side 0.9 mm, t_skin 0.8 mm, φ from mass. Results section: measured vs predicted % error table and the measured vs theory plot. Statistics section: paired t-test (H₀: mean of measured − predicted = 0), with and without the 20% beam; it treats E₁ as exact.
+- 05: shell-plus-core theory E = E₁(1 − Q) + E₂Q, E₂ = E₁φ/(3 − 2φ); E₁ = measured 100% beam, shell t_side 0.9 mm, t_skin 0.8 mm, φ from mass. Results section: measured vs predicted % error table and the measured vs theory plot. measured_vs_theory also has E₂ % error and k_i = E₂,back/E₂,pred. Statistics section, all four test beams (20–80%) only, never a variant without the 20% beam: paired t-test (H₀: mean of measured − predicted = 0, `paired_t_test.csv`) and core-efficiency k test (E = E₁(1 − Q) + k·E₂,pred·Q, k̂ = mean of k_i, H₀: k = 1, `k_test.csv`); both two-sided, α = 0.05, df = 3, and treat E₁ as exact.
 - Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
 
 ## Run
