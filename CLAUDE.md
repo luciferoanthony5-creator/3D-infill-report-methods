@@ -13,8 +13,8 @@ ME303 (mechanical engineering lab) final project: effective flexural/Young's (th
 - `outputs/`: everything generated (report tables/figures, window plots, intermediate files). Regenerate by running the notebooks; committed so GitHub shows them.
 
 ## Current scope
-- 04: E per beam from an ordinary least-squares regression σ = b₀ + Eε (not through the origin); Table 6 coefficients and fit statistics, Table 7 per-beam regression ANOVA (sums of squares about the mean). Output `outputs/intermediate/modulus.csv`.
-- 05: shell-plus-core theory E = E₁(1 − Q) + E₂Q, E₂ = E₁φ/(3 − 2φ); E₁ = measured 100% beam, shell t_side 0.9 mm, t_skin 0.8 mm, φ from mass. Results section: Table 9 (% error), Figures 8–9. Statistics section: Table 10 paired t-test (H₀: mean of measured − predicted = 0), with and without the 20% beam; it treats E₁ as exact.
+- 04: E per beam from an ordinary least-squares regression σ = b₀ + Eε (not through the origin); regression coefficients and fit statistics table, per-beam regression ANOVA table (sums of squares about the mean). Output `outputs/intermediate/modulus.csv`.
+- 05: shell-plus-core theory E = E₁(1 − Q) + E₂Q, E₂ = E₁φ/(3 − 2φ); E₁ = measured 100% beam, shell t_side 0.9 mm, t_skin 0.8 mm, φ from mass. Results section: measured vs predicted % error table and plots. Statistics section: paired t-test (H₀: mean of measured − predicted = 0), with and without the 20% beam; it treats E₁ as exact.
 - Notebooks 02 and 03 assert that the test-day first pass and the trim sheet's windows are reproduced; a failing assert means the pipeline changed.
 
 ## Run
@@ -25,7 +25,7 @@ cd notebooks && jupyter nbconvert --to notebook --execute --inplace 0*.ipynb
 
 ## Guidelines
 - Only methods used in the final report belong here.
-- Report figure and table files are named by report number (`fig06_...`, `table07_...`).
+- Report figure and table files are named by content (`per_beam_regression.csv`, `stress_strain_all.png`), never by report number, since the report's numbering may change. Notebook text also refers to them by content.
 - the purpose is so that all methods used in the report are visible on github
 - the existing notebooks are subject to change; the theory behind the report has been changed and the methods that were done will follow the new theory
 - the user should be able to follow every method, if this means rebuilding the entire the code base, then that is what will be done. 

@@ -11,7 +11,7 @@ All inputs to the analysis.
 | `raw/LAB_NOTES.md` | Notes on which runs are the final ones and what went wrong earlier that day. | Test day. |
 | `first_pass_steps/infill_XXX_steps.csv` | Automatic windows and strains from the first analysis on 2026-12-04. Notebook 02 recomputes these from the raw data and stops if they differ; it is a check, not an input to the numbers. | Test-day analysis script (2026-12-04, not part of this repository). |
 | `window_trim_sheet.xlsx` | The team's final keep / trim / drop decision and reason for every load and zero window. | Team review, 2026-12-08. |
-| `beams.csv` | Infill, colour, mass, length, width b, depth h of each beam. | Lab measurements (scale and calipers); same values as report Table 3. |
+| `beams.csv` | Infill, colour, mass, length, width b, depth h of each beam. | Lab measurements (scale and calipers); same values as the report's beam data table. |
 
 Final runs used (all Trial = loads2, 2026-12-04): 20% 13:52:26, 40% 11:58:02, 60% 12:12:28, 80% 12:31:23, 100% 13:32:03.
 Loads on every beam: 201.73, 251.83, 302.18, 352.54, 402.82, 453.21 g.

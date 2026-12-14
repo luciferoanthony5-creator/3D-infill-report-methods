@@ -10,7 +10,7 @@ Five PLA beams (20%, 40%, 60%, 80%, 100% infill) were loaded at midspan in three
 | 80% | 2.823 | (1.615, 4.030) | 0.913 | 2.051 | +37.6 |
 | 100% | 2.744 | (1.114, 4.374) | 0.845 | 2.744 (sets E₁) | 0 |
 
-E is the slope of an ordinary least-squares regression σ = b₀ + Eε (Table 6, ANOVA in Table 7). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. A paired t-test of measured − predicted finds no significant mean difference (p = 0.10 with the 20% beam, p = 0.07 without it). The test treats E₁ as exact.
+E is the slope of an ordinary least-squares regression σ = b₀ + Eε (regression ANOVA for each beam in notebook 04). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. A paired t-test of measured − predicted finds no significant mean difference (p = 0.10 with the 20% beam, p = 0.07 without it). The test treats E₁ as exact.
 
 ## The pipeline
 
@@ -23,12 +23,12 @@ automatic windows
   │  03  team's trim sheet: keep / trim / drop each window (with reasons)
   │      → final windows → drift-corrected strain  ε = k (V_load − V_baseline)
   ▼
-strain at each load (Table 4)          k = 816.2 µε/V from the circuit (01)
+strain at each load                    k = 816.2 µε/V from the circuit (01)
   │  04  σ = 3PL / 2bh²  →  least-squares regression σ = b₀ + E ε
   ▼
-E per beam (Table 6), regression ANOVA (Table 7)
-  │  05  shell-plus-core theory, % error (Table 9, Figures 8, 9),
-  │      paired t-test (Table 10)
+E per beam, regression ANOVA
+  │  05  shell-plus-core theory, % error table and plots,
+  │      paired t-test
   ▼
 theory comparison
 ```
@@ -54,14 +54,14 @@ jupyter nbconvert --to notebook --execute --inplace 0*.ipynb
 
 Each code cell is one processing step, and the text cell before it explains what it does and why.
 
-| Notebook | What it does | Report items |
+| Notebook | What it does | Outputs |
 |---|---|---|
 | `00_setup` | how to run; checks packages and input files; prints every constant | |
-| `01_circuit_calibration` | amplifier gain, calibration k = 816.2 µε/V, RC filter, output range, schematics | Table 2, Figure 4 |
+| `01_circuit_calibration` | amplifier gain, calibration k = 816.2 µε/V, RC filter, output range, schematics | circuit components table, circuit schematic |
 | `02_raw_signal_to_automatic_windows` | raw voltage → 10 Hz bins → load edges → steady mask → automatic windows; reproduces the test-day first pass | whole-run plots |
-| `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | Figure 5, Table 4 |
-| `04_stress_strain_modulus` | bending stress, regression σ = b₀ + Eε, E per beam with SE, 95% CI, R²; regression ANOVA | Tables 1, 3, 5–7, Figures 6, 7 |
-| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | Tables 8–10, Figures 8, 9 |
+| `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | example load window, strain table |
+| `04_stress_strain_modulus` | bending stress, regression σ = b₀ + Eε, E per beam with SE, 95% CI, R²; regression ANOVA | loads, beam data, stress, regression and ANOVA tables; stress–strain plots |
+| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | geometry, measured vs theory and t-test tables; theory and % error plots |
 
 ## Folder layout
 
@@ -77,23 +77,25 @@ outputs/
                  strain_steps.csv, modulus.csv, theory_comparison.csv, *.json)
 ```
 
-## Where each report item comes from
+## Where each output comes from
 
-| Report item | Output file | Notebook |
+Tables and figures are named by content, not by report number, since the report's numbering may change.
+
+| Output | File | Notebook |
 |---|---|---|
-| Figure 4: circuit schematic | `outputs/figures/circuit/ME303_strain_gauge_schematic_labeled_120ohm.png` | 01 |
-| Figure 5: example load window | `outputs/figures/fig05_example_load_window_60pct.png` | 03 |
-| Figure 6: stress vs strain, all beams | `outputs/figures/fig06_stress_strain_all.png` | 04 |
-| Figure 7: stress vs strain per beam (one image each) | `outputs/figures/fig07_stress_strain_20pct.png` … `fig07_stress_strain_100pct.png` | 04 |
-| Table 1: applied loads | `outputs/tables/table01_applied_loads.csv` | 04 |
-| Table 2: circuit components | `outputs/tables/table02_circuit_components.csv` | 01 |
-| Table 3: beam data | `outputs/tables/table03_beam_data.csv` | 04 |
-| Table 4: strain at each load | `outputs/tables/table04_strain.csv` | 03 |
-| Table 5: bending stress | `outputs/tables/table05_stress.csv` | 04 |
-| Table 6: E per beam | `outputs/tables/table06_per_beam_regression.csv` | 04 |
-| Table 7: regression ANOVA per beam | `outputs/tables/table07_per_beam_anova.csv` | 04 |
-| Table 8: theory geometry, φ and Q | `outputs/tables/table08_theory_geometry.csv` | 05 |
-| Table 9: measured vs predicted, % error | `outputs/tables/table09_measured_vs_theory.csv` | 05 |
-| Table 10: paired t-test | `outputs/tables/table10_paired_t_test.csv` | 05 |
-| Figure 8: measured E vs theory | `outputs/figures/fig08_measured_vs_theory.png` | 05 |
-| Figure 9: % error vs infill | `outputs/figures/fig09_percent_error.png` | 05 |
+| circuit schematic | `outputs/figures/circuit/ME303_strain_gauge_schematic_labeled_120ohm.png` | 01 |
+| circuit and DAQ components | `outputs/tables/circuit_components.csv` | 01 |
+| example load window | `outputs/figures/example_load_window_60pct.png` | 03 |
+| strain at each load | `outputs/tables/strain_at_each_load.csv` | 03 |
+| applied loads | `outputs/tables/applied_loads.csv` | 04 |
+| beam data | `outputs/tables/beam_data.csv` | 04 |
+| bending stress at each load | `outputs/tables/stress_at_each_load.csv` | 04 |
+| E per beam (regression coefficients, fit statistics) | `outputs/tables/per_beam_regression.csv` | 04 |
+| stress vs strain, all beams | `outputs/figures/stress_strain_all.png` | 04 |
+| stress vs strain per beam (one image each) | `outputs/figures/stress_strain_20pct.png` … `stress_strain_100pct.png` | 04 |
+| regression ANOVA per beam | `outputs/tables/per_beam_anova.csv` | 04 |
+| theory geometry, φ and Q | `outputs/tables/theory_geometry.csv` | 05 |
+| measured vs predicted, % error | `outputs/tables/measured_vs_theory.csv` | 05 |
+| measured E vs theory | `outputs/figures/measured_vs_theory.png` | 05 |
+| % error vs infill | `outputs/figures/percent_error.png` | 05 |
+| paired t-test | `outputs/tables/paired_t_test.csv` | 05 |
