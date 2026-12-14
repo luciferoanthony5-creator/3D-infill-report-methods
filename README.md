@@ -10,7 +10,7 @@ Five PLA beams (20%, 40%, 60%, 80%, 100% infill) were loaded at midspan in three
 | 80% | 2.823 | (1.615, 4.030) | 0.913 | 2.051 | +37.6 |
 | 100% | 2.744 | (1.114, 4.374) | 0.845 | 2.744 (sets E₁) | 0 |
 
-E is the slope of an ordinary least-squares regression σ = b₀ + Eε (Table 6, ANOVA in Table 7). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. A paired t-test finds no significant mean offset (p = 0.10), while the core-efficiency factor k = 1.81 differs significantly from 1 with and without the 20% beam (p = 0.001).
+E is the slope of an ordinary least-squares regression σ = b₀ + Eε (Table 6, ANOVA in Table 7). The theory is a shell-plus-core model, E = E₁(1 − Q) + E₂Q with E₂ = E₁φ/(3 − 2φ), with E₁ from the 100% beam (notebook 05). It agrees with the 20% beam and under-predicts the 40–80% beams. A paired t-test of measured − predicted finds no significant mean difference (p = 0.10 with the 20% beam, p = 0.07 without it). The test treats E₁ as exact.
 
 ## The pipeline
 
@@ -28,7 +28,7 @@ strain at each load (Table 4)          k = 816.2 µε/V from the circuit (01)
   ▼
 E per beam (Table 6), regression ANOVA (Table 7)
   │  05  shell-plus-core theory, % error (Table 9, Figures 8, 9),
-  │      paired t-test (Table 10), core-efficiency factor k (Table 11)
+  │      paired t-test (Table 10)
   ▼
 theory comparison
 ```
@@ -61,7 +61,7 @@ Each code cell is one processing step, and the text cell before it explains what
 | `02_raw_signal_to_automatic_windows` | raw voltage → 10 Hz bins → load edges → steady mask → automatic windows; reproduces the test-day first pass | whole-run plots |
 | `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | Figure 5, Table 4 |
 | `04_stress_strain_modulus` | bending stress, regression σ = b₀ + Eε, E per beam with SE, 95% CI, R²; regression ANOVA | Tables 1, 3, 5–7, Figures 6, 7 |
-| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test, core-efficiency factor k | Tables 8–11, Figures 8, 9 |
+| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | Tables 8–10, Figures 8, 9 |
 
 ## Folder layout
 
@@ -95,6 +95,5 @@ outputs/
 | Table 8: theory geometry, φ and Q | `outputs/tables/table08_theory_geometry.csv` | 05 |
 | Table 9: measured vs predicted, % error | `outputs/tables/table09_measured_vs_theory.csv` | 05 |
 | Table 10: paired t-test | `outputs/tables/table10_paired_t_test.csv` | 05 |
-| Table 11: core-efficiency factor k test | `outputs/tables/table11_core_factor_test.csv` | 05 |
 | Figure 8: measured E vs theory | `outputs/figures/fig08_measured_vs_theory.png` | 05 |
 | Figure 9: % error vs infill | `outputs/figures/fig09_percent_error.png` | 05 |
