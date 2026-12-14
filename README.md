@@ -27,7 +27,7 @@ strain at each load                    k = 816.2 µε/V from the circuit (01)
   │  04  σ = 3PL / 2bh²  →  least-squares regression σ = b₀ + E ε
   ▼
 E per beam, regression ANOVA
-  │  05  shell-plus-core theory, % error table and plots,
+  │  05  shell-plus-core theory, % error table, measured vs theory plot,
   │      paired t-test
   ▼
 theory comparison
@@ -61,7 +61,7 @@ Each code cell is one processing step, and the text cell before it explains what
 | `02_raw_signal_to_automatic_windows` | raw voltage → 10 Hz bins → load edges → steady mask → automatic windows; reproduces the test-day first pass | whole-run plots |
 | `03_trimmed_windows_to_strain` | trim sheet → final windows → strain at each load; every window plotted | example load window, strain table |
 | `04_stress_strain_modulus` | bending stress, regression σ = b₀ + Eε, E per beam with SE, 95% CI, R²; regression ANOVA | loads, beam data, stress, regression and ANOVA tables; stress–strain plots |
-| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | geometry, measured vs theory and t-test tables; theory and % error plots |
+| `05_theory_comparison` | shell-plus-core prediction, measured vs predicted % error, paired t-test | geometry, measured vs theory and t-test tables; measured vs theory plot |
 
 ## Folder layout
 
@@ -97,5 +97,4 @@ Tables and figures are named by content, not by report number, since the report'
 | theory geometry, φ and Q | `outputs/tables/theory_geometry.csv` | 05 |
 | measured vs predicted, % error | `outputs/tables/measured_vs_theory.csv` | 05 |
 | measured E vs theory | `outputs/figures/measured_vs_theory.png` | 05 |
-| % error vs infill | `outputs/figures/percent_error.png` | 05 |
 | paired t-test | `outputs/tables/paired_t_test.csv` | 05 |
